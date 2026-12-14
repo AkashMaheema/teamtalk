@@ -1,0 +1,15 @@
+{
+  "name": "Team Talk 3 Client",
+  "short_name": "Team Talk",
+  "description": "Zero-cost, unlimited-slot TeamSpeak-style clan voice",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#e8ebf0",
+  "theme_color": "#1b6ec2",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

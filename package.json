@@ -1,0 +1,19 @@
+{
+  "name": "team-talk-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Team Talk (TT) — Zero-cost multi-clan voice communication platform (Self-Hosted VM + Cloudflare Serverless)",
+  "scripts": {
+    "build:shared": "pnpm --filter @team-talk/shared build",
+    "build:client": "pnpm --filter @team-talk/client build",
+    "build:vm": "pnpm --filter @team-talk/shared build && pnpm --filter @team-talk/server-vm build",
+    "build": "pnpm build:shared && pnpm build:client && pnpm --filter @team-talk/server-vm build",
+    "dev:vm": "pnpm --filter @team-talk/server-vm dev",
+    "dev:client": "pnpm --filter @team-talk/client dev",
+    "dev:cf": "pnpm --filter @team-talk/server-cf dev",
+    "deploy:cf": "pnpm build:shared && pnpm build:client && pnpm --filter @team-talk/server-cf deploy"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

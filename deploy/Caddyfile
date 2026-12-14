@@ -1,0 +1,22 @@
+# Team Talk (TT) — Caddy Automatic Wildcard / On-Demand HTTPS Reverse Proxy
+# Supports both custom clan subdomains (e.g. *.tt.yourdomain.com)
+# AND zero-DNS automatic IP subdomains (e.g. cod4.20-191-152-251.sslip.io)!
+{
+    on_demand_tls {
+        ask http://127.0.0.1:3080/api/health
+    }
+}
+
+https:// {
+    tls {
+        on_demand
+    }
+
+    encode gzip zstd
+
+    reverse_proxy 127.0.0.1:3080 {
+        header_up Host {host}
+        header_up X-Forwarded-For {remote_host}
+        header_up X-Forwarded-Proto {scheme}
+    }
+}

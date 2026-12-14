@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+:root,
+.theme-ts3-classic {
+  --ts-chrome-bg: #e8ebf0;
+  --ts-chrome-grad-top: #f5f7fa;
+  --ts-chrome-grad-bot: #dce1e8;
+  --ts-menubar-bg: #eef0f4;
+  --ts-border: #b4bcc8;
+  --ts-border-soft: #cfd5df;
+  --ts-pane-bg: #ffffff;
+  --ts-info-bg: #f7f9fc;
+  --ts-info-card: #ffffff;
+  --ts-log-bg: #ffffff;
+  --ts-text: #18202c;
+  --ts-text-muted: #556275;
+  --ts-text-subtle: #788497;
+  --ts-row-hover: #e7f0fb;
+  --ts-row-selected: #cce2ff;
+  --ts-row-selected-border: #6ba4e8;
+  --ts-btn-bg: #f4f6f9;
+  --ts-btn-hover: #e2eaf5;
+  --ts-btn-active: #c7dbf7;
+  --ts-accent: #1b6ec2;
+  --ts-tree-line: #cfd6e0;
+  --ts-modal-bg: #f2f4f8;
+  --ts-input-bg: #ffffff;
+}
+
+.theme-ts3-dark {
+  --ts-chrome-bg: #1e222a;
+  --ts-chrome-grad-top: #252a34;
+  --ts-chrome-grad-bot: #1a1e25;
+  --ts-menubar-bg: #161920;
+  --ts-border: #2e3644;
+  --ts-border-soft: #252c38;
+  --ts-pane-bg: #14171d;
+  --ts-info-bg: #171b22;
+  --ts-info-card: #1d222b;
+  --ts-log-bg: #111419;
+  --ts-text: #e3e8f0;
+  --ts-text-muted: #939fb3;
+  --ts-text-subtle: #6d788c;
+  --ts-row-hover: #202734;
+  --ts-row-selected: #1c3a5e;
+  --ts-row-selected-border: #3b82f6;
+  --ts-btn-bg: #232934;
+  --ts-btn-hover: #2d3544;
+  --ts-btn-active: #1e3a5f;
+  --ts-accent: #38bdf8;
+  --ts-tree-line: #2c3442;
+  --ts-modal-bg: #1c2028;
+  --ts-input-bg: #12151a;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: Tahoma, "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    font-size: 12px;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    background: var(--ts-pane-bg);
+    color: var(--ts-text);
+  }
+
+  input,
+  textarea,
+  .selectable-text {
+    user-select: text;
+  }
+}
+
+/* Authentic TeamSpeak 3 3D Glossy Player Status Spheres */
+.ts3-orb-idle {
+  background: radial-gradient(circle at 32% 28%, #85bcf5 0%, #2463ab 58%, #10325c 100%);
+  border: 1px solid #0f3159;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.55);
+}
+
+.ts3-orb-speaking {
+  background: radial-gradient(circle at 32% 28%, #e6fcff 0%, #2dd4ff 48%, #0284c7 100%);
+  border: 1px solid #0369a1;
+  box-shadow: 0 0 7px rgba(14, 165, 233, 0.85), inset 0 1px 2px rgba(255, 255, 255, 0.85);
+}
+
+.ts3-orb-whisper {
+  background: radial-gradient(circle at 32% 28%, #fef3c7 0%, #f59e0b 52%, #9a3412 100%);
+  border: 1px solid #9a3412;
+  box-shadow: 0 0 7px rgba(245, 158, 11, 0.85);
+}
+
+/* Classic TS3 Beveled Toolbar Gradient */
+.ts3-toolbar {
+  background: linear-gradient(180deg, var(--ts-chrome-grad-top) 0%, var(--ts-chrome-grad-bot) 100%);
+  border-bottom: 1px solid var(--ts-border);
+}
+
+.ts3-toolbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 7px;
+  border-radius: 3px;
+  border: 1px solid transparent;
+  color: var(--ts-text);
+  font-size: 11.5px;
+  transition: background-color 80ms ease, border-color 80ms ease;
+}
+
+.ts3-toolbtn:hover:not(:disabled) {
+  background: var(--ts-btn-hover);
+  border-color: var(--ts-border);
+}
+
+.ts3-toolbtn-active {
+  background: var(--ts-btn-active);
+  border-color: var(--ts-row-selected-border);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.14);
+}
+
+/* Compact Scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--ts-border);
+  border-radius: 3px;
+}
