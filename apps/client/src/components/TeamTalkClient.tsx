@@ -56,6 +56,7 @@ import {
   type StoredIdentity,
 } from "../lib/identity";
 import { soundPack } from "../lib/sounds";
+import { DEFAULT_SERVER_HOST } from "../lib/config";
 import { TeamTalkAudioEngine } from "../lib/audio-pipeline";
 import {
   CloudflareRealtimeVoiceAdapter,
@@ -131,7 +132,7 @@ export const TeamTalkClient: React.FC<{
   const [connected, setConnected] = useState(false);
   const [connecting, setConnecting] = useState(false);
   const [currentAddress, setCurrentAddress] = useState<string>(
-    initialConnectAddress ?? (isTauriDesktop ? "cod4.20-191-152-251.sslip.io" : "")
+    initialConnectAddress ?? (isTauriDesktop ? DEFAULT_SERVER_HOST : "")
   );
   const [selfConnectionId, setSelfConnectionId] = useState<string | null>(null);
   const [clan, setClan] = useState<ClanInfo | null>(null);

@@ -5,6 +5,7 @@ releases/
 *.log
 .env
 .env.*
+!.env.example
 *.pem
 *.key
 .DS_Store

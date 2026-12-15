@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { normalizeClanSlug, type ClanAdminSummary } from "@team-talk/shared";
 import { getSavedMasterToken, saveMasterToken } from "../lib/identity";
+import { DEFAULT_ADMIN_ORIGIN } from "../lib/config";
 
 interface MasterStatus {
   backendKind: "vm-mediasoup" | "cf-realtime-sfu";
@@ -37,7 +38,7 @@ export const MasterAdminPanel: React.FC<{
       (window.location.hostname === "tauri.localhost" ||
         Boolean((window as unknown as { __TAURI_INTERNALS__?: unknown }).__TAURI_INTERNALS__))
     ) {
-      return "https://admin.20-191-152-251.sslip.io";
+      return DEFAULT_ADMIN_ORIGIN;
     }
     return "";
   });

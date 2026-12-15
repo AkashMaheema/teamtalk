@@ -1,5 +1,5 @@
 // Team Talk minimal service worker: enables Android "Install App" and caches the app shell.
-const CACHE = "tt-shell-v4";
+const CACHE = "tt-shell-v5";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(["/", "/manifest.webmanifest"])));

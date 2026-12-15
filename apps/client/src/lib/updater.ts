@@ -1,5 +1,7 @@
+import { DEFAULT_SERVER_ORIGIN } from "./config";
+
 export const APP_VERSION = "3.6.3";
-export const DEFAULT_UPDATE_SERVER = "https://cod4.20-191-152-251.sslip.io";
+export const DEFAULT_UPDATE_SERVER = DEFAULT_SERVER_ORIGIN;
 const AUTO_UPDATE_KEY = "tt_auto_update_v1";
 
 export function isTauriRuntime(): boolean {

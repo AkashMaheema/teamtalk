@@ -1,6 +1,6 @@
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
-    let builder = tauri::Builder::default();
+    let builder = tauri::Builder::default().plugin(tauri_plugin_process::init());
 
     #[cfg(desktop)]
     let builder = {
@@ -13,6 +13,7 @@ pub fn run() {
         let mute_shortcut = Shortcut::new(Some(Modifiers::ALT), Code::KeyM);
 
         builder
+            .plugin(tauri_plugin_updater::Builder::new().build())
             .plugin(
                 tauri_plugin_global_shortcut::Builder::new()
                     .with_handler(move |app, shortcut, event| {

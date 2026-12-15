@@ -117,14 +117,18 @@ export function saveNickname(nick: string): void {
   localStorage.setItem(NICKNAME_KEY, nick.trim().slice(0, 32));
 }
 
-const DEFAULT_STARTER_BOOKMARKS: BookmarkEntry[] = [
-  {
-    id: "default-cod4-clan",
-    label: "CoD4 Main Clan (Azure)",
-    address: "cod4.20-191-152-251.sslip.io",
-    nickname: "Player",
-  },
-];
+import { DEFAULT_SERVER_HOST } from "./config";
+
+const DEFAULT_STARTER_BOOKMARKS: BookmarkEntry[] = DEFAULT_SERVER_HOST
+  ? [
+      {
+        id: "default-server",
+        label: DEFAULT_SERVER_HOST,
+        address: DEFAULT_SERVER_HOST,
+        nickname: "Player",
+      },
+    ]
+  : [];
 
 export function getBookmarks(): BookmarkEntry[] {
   try {

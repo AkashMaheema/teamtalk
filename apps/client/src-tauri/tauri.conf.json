@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Team Talk",
-  "version": "3.6.2",
+  "version": "3.6.3",
   "identifier": "com.teamtalk.tt",
   "build": {
     "beforeDevCommand": "pnpm dev",
@@ -26,6 +26,7 @@
   },
   "bundle": {
     "active": true,
+    "createUpdaterArtifacts": true,
     "targets": ["msi", "nsis", "dmg", "app", "deb", "rpm", "appimage"],
     "icon": [
       "icons/32x32.png",
@@ -45,6 +46,17 @@
     "macOS": {
       "minimumSystemVersion": "10.15",
       "entitlements": "Entitlements.plist"
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEMzM0ZEQkM2MkJDMzAyQzQKUldURUFzTXJ4dHMvd3dMTCtXa3RMKzNEMElab29RTEdpdkZDdGt2amp4U1dCVnhkdU5Fd2xOekEK",
+      "endpoints": [
+        "https://github.com/AkashMaheema/teamtalk/releases/latest/download/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
+      }
     }
   }
 }
